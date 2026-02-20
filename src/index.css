@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+:root {
+  --bg-color: #0d1117;
+  --text-color: #e6edf3;
+  --accent: #58a6ff;
+  --glass-bg: rgba(22, 27, 34, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body, html {
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Inter', sans-serif;
+  overflow: hidden; /* Prevent scrolling, canvas is full screen */
+}
+
+/* Container */
+.game-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* Canvas Layer */
+.game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* Use crisp-edges or keep smooth depending on aesthetic. Kept smooth for now. */
+}
+
+/* UI Layer */
+.ui-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* Clicks pass through to canvas generally */
+  display: flex;
+  flex-direction: column;
+}
+
+.game-header {
+  padding: 1.5rem;
+  background: linear-gradient(to bottom, rgba(13, 17, 23, 0.9), transparent);
+  pointer-events: auto;
+}
+
+.game-header h1 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.game-header p {
+  font-size: 0.9rem;
+  opacity: 0.8;
+  margin-top: 0.2rem;
+}
+
+/* Modal Overlay */
+.project-modal-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  z-index: 100;
+}
+
+.project-modal {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  padding: 2.5rem;
+  border-radius: 16px;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  animation: modalEnter 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-modal h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: white;
+}
+
+.project-modal p {
+  color: #8b949e;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+.project-modal button {
+  background: var(--accent);
+  color: #000;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.project-modal button:hover {
+  background: #79c0ff;
+  transform: translateY(-2px);
+}
+
+@keyframes modalEnter {
+  from { opacity: 0; transform: scale(0.95) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}

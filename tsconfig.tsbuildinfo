@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/game/gameengine.ts","./src/game/player.ts","./src/game/simulatedagent.ts","./src/game/world.ts"],"version":"5.9.3"}
